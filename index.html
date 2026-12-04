@@ -1,133 +1,297 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="id">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#101827">
 <title>Dunia Si Koko Studio</title>
 <style>
+:root{--bg:#101827;--panel:#1c2940;--panel2:#111c30;--gold:#ffc247;--text:#f7f8fc;--muted:#b8c4d8;--line:#34445f;--green:#54d6a0}
 *{box-sizing:border-box}
-body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
-header{padding:22px;background:#172554;text-align:center}
-header h1{margin:0;color:#ffd166;font-size:25px}
-header p{font-size:12px;color:#dbeafe}
-main{padding:15px;max-width:650px;margin:auto}
-.card{background:#1e293b;padding:16px;border-radius:14px;margin-bottom:15px}
-h2{font-size:17px;margin-top:0}
-label{display:block;margin:12px 0 6px;font-size:13px}
-input,textarea,select{width:100%;padding:12px;border-radius:8px;border:1px solid #475569;background:#0f172a;color:white;font-size:15px}
-textarea{min-height:85px}
-button{border:0;padding:13px;border-radius:9px;font-weight:bold;cursor:pointer}
-.primary{background:#f5b942;color:#172033;width:100%;margin-top:12px}
-.secondary{background:#334155;color:white}
-#stage{width:100%;aspect-ratio:9/16;background:#7dd3fc;border-radius:12px;display:block}
-.status{font-size:12px;color:#a5f3fc;margin-top:10px}
-.scene{background:#0f172a;padding:10px;border-radius:8px;margin-top:8px;font-size:13px}
-footer{text-align:center;color:#94a3b8;padding:20px;font-size:11px}
+body{margin:0;background:linear-gradient(160deg,#101827,#17263c);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+header{padding:22px 16px 18px;background:linear-gradient(120deg,#172c4c,#25496b);border-bottom:1px solid #3c5878}
+header h1{margin:0 0 6px;font-size:25px} header p{margin:0;color:#d9e7f5;font-size:13px}
+main{max-width:850px;margin:auto;padding:14px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px;box-shadow:0 8px 24px #0002}
+h2{font-size:18px;margin:0 0 12px}
+label{display:block;font-size:14px;font-weight:bold;margin:12px 0 7px}
+input,textarea,select{width:100%;background:var(--panel2);border:1px solid #52627d;border-radius:11px;color:white;padding:13px;font:16px Arial}
+textarea{min-height:100px;resize:vertical;line-height:1.45}
+button{border:0;border-radius:11px;padding:14px 12px;font-size:15px;font-weight:bold;cursor:pointer}
+button:disabled{opacity:.45;cursor:not-allowed}
+.primary{background:var(--gold);color:#35240a;width:100%;margin-top:12px}
+.secondary{background:#344761;color:white}
+.green{background:#176c50;color:white}
+.buttonrow{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:10px}
+.buttonrow button{width:100%}
+.small{font-size:12px;color:var(--muted);line-height:1.5}
+.scene-list{display:grid;gap:8px;margin-top:12px}
+.scene{background:var(--panel2);border:1px solid #34445f;border-radius:12px;padding:11px 12px;display:flex;gap:10px;align-items:center}
+.scene.active{border:2px solid var(--gold);background:#263650}
+.scene b{display:block;font-size:14px;margin-bottom:4px}
+.scene span{font-size:12px;color:var(--muted)}
+.scene-num{width:31px;height:31px;flex:0 0 31px;border-radius:50%;background:#344761;display:grid;place-items:center;font-weight:bold}
+.preview-wrap{max-width:390px;margin:auto}
+canvas{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#55bde8;border-radius:14px;border:1px solid #52627d}
+.status{margin-top:10px;background:var(--panel2);padding:11px;border-radius:10px;color:#d9e7f5;font-size:13px;line-height:1.45}
+.progress{height:8px;background:#0e1728;border-radius:20px;overflow:hidden;margin-top:10px}
+.progress div{height:100%;width:0;background:var(--green);transition:width .15s}
+footer{text-align:center;color:#8fa1bb;font-size:11px;padding:12px}
+@media(min-width:700px){.columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}.columns .card{margin-bottom:14px}}
 </style>
 </head>
 <body>
 <header>
-<h1>🥥 DUNIA SI KOKO</h1>
-<p>AI ANIMATION PRODUCTION STUDIO</p>
+  <h1>🥥 DUNIA SI KOKO</h1>
+  <p>AI Animation Production Studio · Versi 2.0</p>
 </header>
 <main>
-<div class="card">
-<h2>🎬 Dashboard Produksi</h2>
-<p>Selamat datang di studio animasi Koko!</p>
-<div id="status" class="status">Studio siap digunakan.</div>
-</div>
-<div class="card">
-<h2>📝 Buat Episode Baru</h2>
-<label>Judul episode</label>
-<input id="judul" value="Petualangan Koko">
-<label>Cerita atau ide video</label>
-<textarea id="cerita">Koko menemukan buah pisang ajaib di Pulau Ceria. Koko sangat penasaran dan mencoba mendekatinya.</textarea>
-<label>Durasi video</label>
-<select id="durasi">
-<option value="15">15 detik (uji coba)</option>
-<option value="30">30 detik</option>
-<option value="45">45 detik</option>
-<option value="60" selected>60 detik</option>
-</select>
-<button class="primary" onclick="buatCerita()">✨ BUAT STORYBOARD</button>
-<div id="storyboard"></div>
-</div>
-<div class="card">
-<h2>🥥 Pratinjau Animasi Koko</h2>
-<canvas id="stage" width="360" height="640"></canvas>
-<button class="secondary" style="width:100%;margin-top:12px" onclick="preview()">▶ PUTAR ANIMASI</button>
-<button class="primary" onclick="renderVideo()">🎥 RENDER & UNDUH VIDEO</button>
-<p class="status" id="renderStatus">Video akan diproses langsung di browser HP.</p>
-</div>
-<div class="card">
-<h2>📁 Informasi Produksi</h2>
-<p>Format: Vertikal 9:16</p>
-<p>Karakter: Koko</p>
-<p>Bahasa: Indonesia</p>
-<p>Target: YouTube Shorts, TikTok, Reels</p>
-</div>
+  <section class="card">
+    <h2>🎬 Dashboard Produksi</h2>
+    <p class="small">Buat cerita, lihat enam adegan, putar animasi, lalu rekam hasilnya langsung dari browser HP.</p>
+    <label for="judul">Judul episode</label>
+    <input id="judul" value="Petualangan Koko dan Pisang Ajaib" maxlength="70">
+    <label for="cerita">Cerita atau ide video</label>
+    <textarea id="cerita">Koko menemukan buah pisang ajaib di Pulau Ceria. Koko sangat penasaran dan mencoba mendekatinya. Tiba-tiba pisang itu bersinar. Koko menemukan bahwa keajaiban terbesar adalah keberanian untuk mencoba. Koko mengajak teman-teman belajar dan berpetualang bersama.</textarea>
+    <label for="durasi">Durasi video</label>
+    <select id="durasi">
+      <option value="30">30 detik · 6 adegan</option>
+      <option value="60" selected>60 detik · 6 adegan</option>
+    </select>
+    <button class="primary" id="buat">✨ BUAT STORYBOARD</button>
+    <div id="storyboard" class="scene-list" aria-live="polite"></div>
+  </section>
+
+  <div class="columns">
+    <section class="card">
+      <h2>🥥 Pratinjau Animasi Koko</h2>
+      <div class="preview-wrap"><canvas id="stage" width="360" height="640"></canvas></div>
+      <div class="buttonrow">
+        <button class="secondary" id="putar">▶ PUTAR</button>
+        <button class="secondary" id="jeda">Ⅱ JEDA</button>
+      </div>
+      <button class="secondary" id="ulang" style="width:100%;margin-top:9px">↻ ULANGI DARI AWAL</button>
+      <div class="progress"><div id="bar"></div></div>
+      <div class="status" id="status">Siap. Tekan “Buat Storyboard”, lalu “Putar”.</div>
+    </section>
+
+    <section class="card">
+      <h2>📥 Render & Unduh Video</h2>
+      <p class="small">Rekam animasi 30 atau 60 detik dari browser. Biarkan halaman tetap terbuka sampai proses selesai. Format unduhan mengikuti dukungan browser HP.</p>
+      <button class="primary" id="render">🎥 RENDER & UNDUH VIDEO</button>
+      <div class="status" id="renderStatus">Belum ada proses render.</div>
+      <h2 style="margin-top:18px">ℹ️ Informasi Produksi</h2>
+      <p class="small">Format: Vertikal 9:16<br>Karakter: Koko, kelapa cokelat berserat<br>Bahasa: Indonesia<br>Target: YouTube Shorts, TikTok, Facebook Reels<br>Jenis animasi: Kartun 2D Canvas</p>
+    </section>
+  </div>
 </main>
-<footer>DUNIA SI KOKO STUDIO • VERSI 1.0</footer>
+<footer>DUNIA SI KOKO STUDIO · VERSI 2.0</footer>
+
 <script>
-const canvas=document.getElementById("stage");
-const ctx=canvas.getContext("2d");
-let animasi=false;
-let mulai=0;
-let recorder=null;
-let chunks=[];
-function gambar(t){
-let w=360,h=640;
-let sky=ctx.createLinearGradient(0,0,0,h);
-sky.addColorStop(0,"#38bdf8");sky.addColorStop(1,"#bae6fd");
-ctx.fillStyle=sky;ctx.fillRect(0,0,w,h);
-ctx.fillStyle="#fde047";ctx.beginPath();ctx.arc(285,105,43,0,Math.PI*2);ctx.fill();
-ctx.fillStyle="#65a30d";ctx.beginPath();ctx.ellipse(180,570,220,110,0,0,Math.PI*2);ctx.fill();
-ctx.fillStyle="#facc15";ctx.fillRect(0,580,360,60);
-ctx.strokeStyle="#92400e";ctx.lineWidth=12;ctx.beginPath();ctx.moveTo(45,470);ctx.lineTo(65,285);ctx.stroke();
-ctx.strokeStyle="#15803d";ctx.lineWidth=9;
-for(let i=0;i<5;i++){ctx.beginPath();ctx.moveTo(65,290);ctx.quadraticCurveTo(20+i*25,210,10+i*30,245);ctx.stroke();}
-let bounce=Math.sin(t/180)*13,x=180+Math.sin(t/800)*18,y=420+bounce;
-ctx.fillStyle="rgba(0,0,0,.18)";ctx.beginPath();ctx.ellipse(x,505,58,14,0,0,Math.PI*2);ctx.fill();
-ctx.strokeStyle="#854d0e";ctx.lineWidth=12;ctx.lineCap="round";ctx.beginPath();
-ctx.moveTo(x-18,y+54);ctx.lineTo(x-25,y+85);ctx.moveTo(x+18,y+54);ctx.lineTo(x+25,y+85);ctx.stroke();
-ctx.lineWidth=11;ctx.beginPath();ctx.moveTo(x-42,y+5);ctx.lineTo(x-67,y+30+Math.sin(t/150)*12);ctx.moveTo(x+42,y+5);ctx.lineTo(x+67,y+30-Math.sin(t/150)*12);ctx.stroke();
-let body=ctx.createRadialGradient(x-20,y-35,5,x,y,75);body.addColorStop(0,"#b87936");body.addColorStop(1,"#63351b");
-ctx.fillStyle=body;ctx.beginPath();ctx.ellipse(x,y,58,73,0,0,Math.PI*2);ctx.fill();
-ctx.strokeStyle="rgba(255,220,170,.3)";ctx.lineWidth=2;
-for(let i=0;i<13;i++){let a=i*.48;ctx.beginPath();ctx.moveTo(x+Math.cos(a)*38,y+Math.sin(a)*48);ctx.lineTo(x+Math.cos(a)*52,y+Math.sin(a)*62);ctx.stroke();}
-ctx.fillStyle="white";ctx.beginPath();ctx.ellipse(x-21,y-15,13,18,0,0,Math.PI*2);ctx.ellipse(x+21,y-15,13,18,0,0,Math.PI*2);ctx.fill();
-ctx.fillStyle="#172033";ctx.beginPath();ctx.arc(x-19,y-13,6,0,Math.PI*2);ctx.arc(x+23,y-13,6,0,Math.PI*2);ctx.fill();
-ctx.strokeStyle="#3b160d";ctx.lineWidth=3;ctx.beginPath();ctx.arc(x,y+4,17,0.15,Math.PI-.15);ctx.stroke();
-ctx.fillStyle="white";ctx.font="bold 22px Arial";ctx.textAlign="center";ctx.shadowColor="#000";ctx.shadowBlur=5;ctx.fillText("PETUALANGAN KOKO",180,55);ctx.shadowBlur=0;
-ctx.fillStyle="white";ctx.font="bold 15px Arial";ctx.fillText("Halo teman-teman!",180,615);
+(() => {
+"use strict";
+const canvas = document.getElementById("stage");
+const ctx = canvas.getContext("2d");
+const $ = id => document.getElementById(id);
+const W=360,H=640;
+const sceneNames=[
+  "Pembukaan dan perkenalan Koko",
+  "Koko menemukan sesuatu yang menarik",
+  "Koko mulai mendekati objek",
+  "Koko mengalami kejutan",
+  "Koko menemukan penyelesaian",
+  "Penutup dan pesan cerita"
+];
+const sceneLines=[
+  "Halo teman-teman! Aku Koko. Selamat datang di Pulau Ceria!",
+  "Wah, ada pisang berwarna emas di sana. Apa itu?",
+  "Aku akan mendekat perlahan. Sepertinya benda itu bersinar!",
+  "Waaah! Pisangnya mengeluarkan cahaya ajaib!",
+  "Aku mengerti sekarang. Berani mencoba membuat kita belajar hal baru!",
+  "Sampai jumpa, teman-teman! Ayo terus belajar dan berpetualang!"
+];
+let scenes=[], playing=false, startAt=0, elapsedBefore=0, raf=0, renderBusy=false;
+const totalDuration=()=>Number($("durasi").value)*1000;
+const sceneDuration=()=>totalDuration()/6;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+
+function makeStoryboard(){
+  const title=$("judul").value.trim();
+  const story=$("cerita").value.trim();
+  if(!title || !story){$("status").textContent="Isi judul dan cerita terlebih dahulu.";return;}
+  scenes=sceneNames.map((name,i)=>({name,seconds:sceneDuration()/1000,line:sceneLines[i]}));
+  $("storyboard").innerHTML="";
+  scenes.forEach((s,i)=>{
+    const el=document.createElement("div");
+    el.className="scene"; el.id="scene-"+i;
+    el.innerHTML=`<div class="scene-num">${i+1}</div><div><b>Scene ${i+1} · ${s.name}</b><span>${s.seconds} detik · ${s.line}</span></div>`;
+    $("storyboard").appendChild(el);
+  });
+  elapsedBefore=0; stopPlayback(); drawFrame(0);
+  $("status").textContent=`Storyboard "${title}" berhasil dibuat: 6 adegan, total ${totalDuration()/1000} detik.`;
 }
-function loop(t){gambar(t);if(animasi)requestAnimationFrame(loop);}
-function preview(){animasi=true;requestAnimationFrame(loop);document.getElementById("status").textContent="Animasi Koko sedang berjalan!";}
-function buatCerita(){
-let judul=document.getElementById("judul").value,cerita=document.getElementById("cerita").value,durasi=Number(document.getElementById("durasi").value);
-if(!judul.trim()||!cerita.trim()){alert("Isi judul dan cerita terlebih dahulu.");return;}
-let bagian=["Pembukaan dan perkenalan Koko","Koko menemukan sesuatu yang menarik","Koko mulai mendekati objek","Koko mengalami kejutan","Koko menemukan penyelesaian","Penutup dan pesan cerita"];
-document.getElementById("storyboard").innerHTML="<h3>"+judul.replace(/[<>]/g,"")+"</h3>"+bagian.map((s,i)=>`<div class="scene">Scene ${i+1} • ${s}<br><small>${Math.round(durasi/6)} detik</small></div>`).join("");
-document.getElementById("status").textContent="Storyboard berhasil dibuat.";
+function roundedRect(x,y,w,h,r,color){
+  ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x,y,w,h,r);ctx.fill();
+}
+function drawCloud(x,y,s){
+  ctx.fillStyle="rgba(255,255,255,.82)";ctx.beginPath();
+  ctx.arc(x,y,17*s,0,Math.PI*2);ctx.arc(x+20*s,y-8*s,22*s,0,Math.PI*2);ctx.arc(x+43*s,y,17*s,0,Math.PI*2);ctx.fill();
+}
+function drawPalm(x,y,s){
+  ctx.save();ctx.translate(x,y);ctx.scale(s,s);
+  ctx.strokeStyle="#80502d";ctx.lineWidth=10;ctx.beginPath();ctx.moveTo(0,0);ctx.quadraticCurveTo(-8,-45,4,-88);ctx.stroke();
+  ctx.fillStyle="#23834d";
+  for(let a=-2.8;a<=0.3;a+=.62){ctx.beginPath();ctx.ellipse(5+Math.cos(a)*36,-91+Math.sin(a)*22,38,10,a,0,Math.PI*2);ctx.fill();}
+  ctx.restore();
+}
+function drawBanana(x,y,scale,glow){
+  ctx.save();ctx.translate(x,y);ctx.scale(scale,scale);
+  if(glow){ctx.shadowColor="#fff27a";ctx.shadowBlur=28;}
+  ctx.fillStyle="#ffdf36";ctx.strokeStyle="#b8871d";ctx.lineWidth=3;
+  ctx.beginPath();ctx.moveTo(-17,-32);ctx.quadraticCurveTo(42,-51,39,-3);ctx.quadraticCurveTo(35,34,-13,31);ctx.quadraticCurveTo(12,13,17,-11);ctx.quadraticCurveTo(1,3,-17,-32);ctx.closePath();ctx.fill();ctx.stroke();
+  ctx.shadowBlur=0;ctx.fillStyle="#79502a";ctx.fillRect(-19,-36,7,9);ctx.restore();
+}
+function drawKoko(x,y,t,expression){
+  const bob=Math.sin(t*4)*5;
+  y+=bob;
+  ctx.save();
+  ctx.fillStyle="rgba(22,31,44,.2)";ctx.beginPath();ctx.ellipse(x,y+82,51,10,0,0,Math.PI*2);ctx.fill();
+  // kaki
+  ctx.strokeStyle="#67432c";ctx.lineWidth=11;ctx.lineCap="round";
+  ctx.beginPath();ctx.moveTo(x-17,y+48);ctx.lineTo(x-23,y+75);ctx.moveTo(x+17,y+48);ctx.lineTo(x+23,y+75);ctx.stroke();
+  // tangan
+  const wave=Math.sin(t*5)*8;
+  ctx.strokeStyle="#8b5737";ctx.lineWidth=12;
+  ctx.beginPath();ctx.moveTo(x-35,y+4);ctx.quadraticCurveTo(x-55,y+15,x-61,y+28+wave);
+  ctx.moveTo(x+35,y+4);ctx.quadraticCurveTo(x+54,y+17,x+62,y+24-wave);ctx.stroke();
+  // badan kelapa
+  const g=ctx.createRadialGradient(x-18,y-28,4,x,y,76);
+  g.addColorStop(0,"#d8a36e");g.addColorStop(.58,"#a66c43");g.addColorStop(1,"#59351f");
+  ctx.fillStyle=g;ctx.beginPath();ctx.ellipse(x,y,48,57,0,0,Math.PI*2);ctx.fill();
+  // serat
+  ctx.save();ctx.beginPath();ctx.ellipse(x,y,46,55,0,0,Math.PI*2);ctx.clip();
+  ctx.strokeStyle="rgba(70,39,20,.42)";ctx.lineWidth=2;
+  for(let i=-4;i<=4;i++){ctx.beginPath();ctx.moveTo(x+i*10-8,y-52);ctx.quadraticCurveTo(x+i*13,y,x+i*10+7,y+52);ctx.stroke();}
+  ctx.restore();
+  // mata
+  ctx.fillStyle="#fff";ctx.beginPath();ctx.ellipse(x-17,y-12,10,14,0,0,Math.PI*2);ctx.ellipse(x+17,y-12,10,14,0,0,Math.PI*2);ctx.fill();
+  ctx.fillStyle="#21170f";ctx.beginPath();ctx.arc(x-15,y-10,5,0,Math.PI*2);ctx.arc(x+19,y-10,5,0,Math.PI*2);ctx.fill();
+  ctx.strokeStyle="#44251b";ctx.lineWidth=3;ctx.beginPath();
+  if(expression==="surprise"){ctx.ellipse(x,y+12,6,9,0,0,Math.PI*2);ctx.stroke();}
+  else{ctx.arc(x,y+4,15,.15,Math.PI-.15);ctx.stroke();}
+  // pipi
+  ctx.fillStyle="rgba(255,130,120,.45)";ctx.beginPath();ctx.ellipse(x-30,y+9,7,4,0,0,Math.PI*2);ctx.ellipse(x+30,y+9,7,4,0,0,Math.PI*2);ctx.fill();
+  ctx.restore();
+}
+function drawFrame(ms){
+  const total=totalDuration(),safe=clamp(ms,0,total-1);
+  const index=Math.min(5,Math.floor(safe/(total/6)));
+  const local=(safe%(total/6))/1000;
+  const p=local/(total/6000);
+  const palettes=[
+    ["#45bce9","#bdefff","#f5d18b"],
+    ["#55b7c8","#d8f4cf","#91cf86"],
+    ["#65c6e7","#d9f3ff","#83c987"],
+    ["#49418c","#a79aeb","#7561a6"],
+    ["#f3a15b","#ffe0a6","#83c98a"],
+    ["#ed927b","#ffd6ad","#55b9ce"]
+  ][index];
+  const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,palettes[0]);sky.addColorStop(1,palettes[1]);ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle="#fff0a0";ctx.beginPath();ctx.arc(285,105,38,0,Math.PI*2);ctx.fill();
+  drawCloud(42+Math.sin(local)*5,125,.8);drawCloud(220,190,.6);
+  // Hills / island
+  ctx.fillStyle=palettes[2];ctx.beginPath();ctx.moveTo(0,420);ctx.quadraticCurveTo(90,330,180,415);ctx.quadraticCurveTo(270,350,360,410);ctx.lineTo(360,640);ctx.lineTo(0,640);ctx.fill();
+  if(index===0||index===5){ctx.fillStyle="#39b9d0";ctx.fillRect(0,485,360,155);ctx.strokeStyle="#b8f3ec";ctx.lineWidth=3;for(let j=0;j<4;j++){ctx.beginPath();ctx.moveTo(0,505+j*34);ctx.lineTo(360,505+j*34);ctx.stroke();}}
+  if(index===1||index===2||index===3){drawPalm(28,440,.9);drawPalm(330,445,.8);}
+  if(index>=1){const bx=index===2?270:255;drawBanana(bx,425,index===3?1.18:1,index===3||index===4);}
+  let kokoX=[175,115,145,175,205,180][index]+Math.sin(local*2)*5;
+  if(index===2)kokoX=100+Math.min(100,p*100);
+  drawKoko(kokoX,390,local,index===3?"surprise":"happy");
+  if(index===3||index===4){for(let i=0;i<9;i++){const a=i*6.28/9+local;ctx.fillStyle="#fff4a3";ctx.beginPath();ctx.arc(255+Math.cos(a)*48,425+Math.sin(a)*48,3+Math.sin(local*4+i)*1.5,0,Math.PI*2);ctx.fill();}}
+  // Scene title + subtitle
+  const title=$("judul").value.trim()||"Petualangan Koko";
+  roundedRect(12,18,336,54,12,"rgba(12,25,45,.78)");
+  ctx.textAlign="center";ctx.fillStyle="#fff";ctx.font="bold 17px Arial";ctx.fillText(title.length>31?title.slice(0,29)+"…":title,180,51);
+  roundedRect(15,520,330,77,12,"rgba(12,25,45,.78)");
+  ctx.fillStyle="#ffdf80";ctx.font="bold 14px Arial";ctx.fillText(`ADEGAN ${index+1} / 6`,180,544);
+  ctx.fillStyle="#fff";ctx.font="13px Arial";wrapText(sceneLines[index],180,566,300,17);
+  ctx.fillStyle="rgba(255,255,255,.8)";ctx.fillRect(15,610,330,5);
+  ctx.fillStyle="#ffc247";ctx.fillRect(15,610,330*(safe/total),5);
+  // highlight current scene
+  for(let i=0;i<6;i++){const el=$("scene-"+i);if(el)el.classList.toggle("active",i===index);}
+  $("bar").style.width=(safe/total*100)+"%";
+}
+function wrapText(text,x,y,maxWidth,lineHeight){
+  const words=text.split(" ");let line="",yy=y;
+  for(const word of words){const test=line?line+" "+word:word;if(ctx.measureText(test).width>maxWidth&&line){ctx.fillText(line,x,yy);line=word;yy+=lineHeight;}else line=test;}
+  if(line)ctx.fillText(line,x,yy);
+}
+function animationTick(now){
+  if(!playing)return;
+  const elapsed=elapsedBefore+(now-startAt);
+  drawFrame(elapsed);
+  if(elapsed>=totalDuration()){playing=false;elapsedBefore=totalDuration();$("status").textContent="Animasi selesai. Tekan Putar untuk mulai lagi.";return;}
+  raf=requestAnimationFrame(animationTick);
+}
+function stopPlayback(){playing=false;if(raf)cancelAnimationFrame(raf);raf=0;}
+function play(){
+  if(!scenes.length)makeStoryboard();
+  if(playing)return;
+  if(elapsedBefore>=totalDuration())elapsedBefore=0;
+  playing=true;startAt=performance.now();$("status").textContent="Animasi sedang diputar. Adegan berganti otomatis.";
+  raf=requestAnimationFrame(animationTick);
+}
+function pause(){
+  if(!playing)return;
+  elapsedBefore+=performance.now()-startAt;stopPlayback();drawFrame(elapsedBefore);
+  $("status").textContent="Animasi dijeda.";
+}
+function restart(){stopPlayback();elapsedBefore=0;drawFrame(0);$("status").textContent="Animasi diulang dari awal.";}
+function recorderMime(){
+  const types=["video/mp4;codecs=avc1.42E01E","video/mp4","video/webm;codecs=vp9","video/webm;codecs=vp8","video/webm"];
+  return types.find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported(t))||"";
 }
 async function renderVideo(){
-if(!canvas.captureStream||!window.MediaRecorder){alert("Browser ini belum mendukung perekaman video.");return;}
-let duration=Number(document.getElementById("durasi").value),title=document.getElementById("judul").value||"Koko";
-let status=document.getElementById("renderStatus");chunks=[];animasi=true;
-let stream=canvas.captureStream(24),mime=MediaRecorder.isTypeSupported("video/webm;codecs=vp9")?"video/webm;codecs=vp9":"video/webm";
-try{recorder=new MediaRecorder(stream,{mimeType:mime});}catch(e){alert("Tidak dapat memulai perekaman di browser ini.");return;}
-recorder.ondataavailable=e=>{if(e.data.size>0)chunks.push(e.data);};
-recorder.onstop=()=>{
-let blob=new Blob(chunks,{type:"video/webm"}),url=URL.createObjectURL(blob),a=document.createElement("a");
-a.href=url;a.download=title.replace(/[^a-z0-9]/gi,"_")+".webm";a.click();
-status.textContent="Video berhasil dibuat dan diunduh!";stream.getTracks().forEach(track=>track.stop());animasi=false;
-setTimeout(()=>URL.revokeObjectURL(url),60000);
-};
-recorder.start();mulai=Date.now();status.textContent="Sedang merender video...";
-function recordFrame(){if(!animasi)return;gambar(Date.now()-mulai);if(Date.now()-mulai<duration*1000){requestAnimationFrame(recordFrame);}else{animasi=false;recorder.stop();}}
-recordFrame();
+  if(renderBusy)return;
+  if(!scenes.length)makeStoryboard();
+  if(!canvas.captureStream||!window.MediaRecorder){$("renderStatus").textContent="Browser ini belum mendukung perekaman video. Coba Chrome versi terbaru.";return;}
+  const mime=recorderMime();
+  if(!mime){$("renderStatus").textContent="Browser tidak menyediakan format video yang didukung.";return;}
+  renderBusy=true;stopPlayback();elapsedBefore=0;drawFrame(0);
+  const stream=canvas.captureStream(30),chunks=[];
+  let recorder;
+  try{recorder=new MediaRecorder(stream,{mimeType:mime});}
+  catch(e){stream.getTracks().forEach(t=>t.stop());renderBusy=false;$("renderStatus").textContent="Gagal memulai perekaman pada browser ini.";return;}
+  recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+  recorder.onerror=()=>{$("renderStatus").textContent="Perekaman gagal. Coba browser Chrome terbaru.";renderBusy=false;stream.getTracks().forEach(t=>t.stop());};
+  recorder.onstop=()=>{
+    const blob=new Blob(chunks,{type:mime});
+    const ext=mime.includes("mp4")?"mp4":"webm";
+    const url=URL.createObjectURL(blob),a=document.createElement("a");
+    a.href=url;a.download=(($("judul").value||"dunia-si-koko").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"dunia-si-koko")+"."+ext;
+    document.body.appendChild(a);a.click();a.remove();
+    $("renderStatus").textContent=`Video selesai dibuat (${(blob.size/1024/1024).toFixed(1)} MB), format ${ext.toUpperCase()}. Jika unduhan tidak muncul, izinkan unduhan otomatis pada browser.`;
+    stream.getTracks().forEach(t=>t.stop());URL.revokeObjectURL(url);renderBusy=false;
+  };
+  recorder.start(500);
+  const start=performance.now(),duration=totalDuration();
+  $("renderStatus").textContent="Sedang merekam video. Jangan tutup atau pindah halaman.";
+  function renderTick(now){
+    const elapsed=now-start;drawFrame(elapsed);
+    $("renderStatus").textContent=`Sedang merender: ${Math.min(100,Math.floor(elapsed/duration*100))}%`;
+    if(elapsed<duration){requestAnimationFrame(renderTick);}
+    else{drawFrame(duration-1);setTimeout(()=>{if(recorder.state!=="inactive")recorder.stop();},250);}
+  }
+  requestAnimationFrame(renderTick);
 }
-gambar(0);
+$("buat").addEventListener("click",makeStoryboard);
+$("putar").addEventListener("click",play);
+$("jeda").addEventListener("click",pause);
+$("ulang").addEventListener("click",restart);
+$("render").addEventListener("click",renderVideo);
+$("durasi").addEventListener("change",()=>{if(scenes.length)makeStoryboard();});
+makeStoryboard();
+})();
 </script>
 </body>
 </html>
